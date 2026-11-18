@@ -32,8 +32,14 @@
   let current = 0;
   frames[0].classList.add("active");
   function next() {
-    frames[current].classList.remove("active");
+    const prev = current;
+    frames[prev].classList.remove("active");
     current = (current + 1) % frames.length;
+    // Reload the page we just hid, in the background, so a page that failed
+    // to load (e.g. noisy was rebooting) recovers by its next turn instead of
+    // staying blank until the 30 min hard reload. Re-assigning src navigates
+    // even for cross-origin frames.
+    frames[prev].src = PAGES[prev].url;
     frames[current].classList.add("active");
     setTimeout(next, PAGES[current].secs * 1000);
   }
