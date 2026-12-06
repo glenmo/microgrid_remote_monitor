@@ -363,7 +363,14 @@ the local production reader on rubberduck.
   on the standard 502.
 - **rubberduck** — Raspberry Pi 5 at the site, hostname
   `rubberduck.local`. Runs `microgrid-monitor.service` and
-  `microgrid-pusher.service`.
+  `microgrid-pusher.service`. Its dashboard (port 5000, all interfaces) is
+  open to any machine on the LAN: the kiosk rotation is
+  **http://192.168.55.192:5000/rotate** (F11 for full screen), and `/`,
+  `/flow` and `/engineer` work the same way. Use `http://`, not `https://`.
+  Two rotation pages use `noisy.local` addresses, so the viewing computer
+  needs `.local` (mDNS) name lookup; if it lacks it, pass the pages
+  yourself with noisy's IP in place of `noisy.local` (`?url=…&secs=…`, see
+  `GET /rotate` under API endpoints).
 - **desky** — Linux box on the LAN, hostname `desky.local`. Runs
   `soc-traffic-light.service` on port 8765.
 - **pignus** — VPS `pignus.arachnoid.net.au` (110.173.134.67) hosting
