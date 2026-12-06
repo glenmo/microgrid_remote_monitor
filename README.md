@@ -106,7 +106,7 @@ reader is still in the code but is legacy.
 | `templates/combined_v2.html` | The current dashboard. Two-column SP Pro + Solis layout with Battery 1 / Battery 2 tiles for the Solis BMS, Site Totals (incl. inferred house solar), two 24 h charts, per-device staleness handling, watchdog auto-reload. Stacks to one column on narrow screens. |
 | `templates/flow_diagram.html` | `/flow` — animated power-flow diagram (solar, house solar, generator, both inverters and batteries, microgrid bus, consumption). Wide layout for desktop/kiosk, stacked portrait layout for phones. |
 | `templates/engineer.html` | `/engineer` — dense per-inverter readouts, energy ledgers, Solis status/fault registers and 24 h temperature / power-balance / battery I-V charts. |
-| `templates/rotate.html` | `/rotate` (rubberduck only) — kiosk page that cycles full-screen iframes. Each page reloads in the background once it is hidden, so one that failed to load (e.g. noisy rebooting) is back by its next turn. |
+| `templates/rotate.html` | `/rotate` (rubberduck only) — kiosk page that cycles full-screen iframes. Each page reloads in the background once it is hidden, so one that failed to load (e.g. noisy rebooting) is back by its next turn. A thin bar along the bottom shrinks to show the time left before the next page. |
 | `server/templates/{combined_v2,flow_diagram,engineer}.html` | Symlinks to `../../templates/…`. Tracked as symlinks in git — don't replace with real files. |
 | `install.sh` | Pi setup: venv, deps, systemd unit. |
 | `install_pusher.sh` | Pi setup for the `data_pusher.py` service. |

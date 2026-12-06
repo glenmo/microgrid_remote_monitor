@@ -16,6 +16,13 @@
     border: 0; visibility: hidden;
   }
   iframe.active { visibility: visible; }
+  /* Time left on the current page: full width when it appears, shrinking to
+     nothing as the next page is due. Sits above the frames. */
+  #progress {
+    position: fixed; left: 0; right: 0; bottom: 0; height: 6px; z-index: 1;
+    background: #38bdf8; opacity: 0.85; pointer-events: none;
+    transform-origin: left; transform: scaleX(1);
+  }
 </style>
 </head>
 <body>
@@ -29,6 +36,18 @@
     return f;
   });
 
+  const bar = document.createElement("div");
+  bar.id = "progress";
+  document.body.appendChild(bar);
+  // Snap the bar back to full width, then let it shrink to zero over secs.
+  function startBar(secs) {
+    bar.style.transition = "none";
+    bar.style.transform = "scaleX(1)";
+    bar.getBoundingClientRect();  // force a reflow so the reset takes effect
+    bar.style.transition = `transform ${secs}s linear`;
+    bar.style.transform = "scaleX(0)";
+  }
+
   let current = 0;
   frames[0].classList.add("active");
   function next() {
@@ -41,9 +60,15 @@
     // even for cross-origin frames.
     frames[prev].src = PAGES[prev].url;
     frames[current].classList.add("active");
+    startBar(PAGES[current].secs);
     setTimeout(next, PAGES[current].secs * 1000);
   }
-  if (frames.length > 1) setTimeout(next, PAGES[0].secs * 1000);
+  if (frames.length > 1) {
+    startBar(PAGES[0].secs);
+    setTimeout(next, PAGES[0].secs * 1000);
+  } else {
+    bar.remove();  // a single page never changes, so there is nothing to count down
+  }
 </script>
 </body>
 </html>
