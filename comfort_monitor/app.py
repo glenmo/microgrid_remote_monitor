@@ -9,7 +9,7 @@ monitor.mooramoora.org.au).
 Only rooms in PUBLIC_ROOMS are accepted or served. The Caretaker's Flat is
 someone's home and is deliberately never published.
 
-Python 3.9 compatible (pignus).
+Python 3.9 compatible.
 """
 
 import argparse

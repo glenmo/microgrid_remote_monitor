@@ -9,11 +9,11 @@ solar-surplus parts.
 
 ```
 Daikin unit → noisy (Home Assistant, home LAN)
-            → POST every 60 s → pignus /dacha/api/push  (X-API-Key)
+            → POST every 60 s → burgan /dacha/api/push  (X-API-Key)
             → SQLite (35 days) → /dacha/  +  /dacha/api/{current,history,summary}
 ```
 
-pignus can't reach noisy, so noisy pushes. The Home Assistant side lives in
+The VPS doesn't connect to noisy, so noisy pushes. The Home Assistant side lives in
 `glenmo/dacha_comfort`, `packages/dacha_push.yaml`.
 
 Only units in `UNITS` (in `app.py`) are accepted, stored or served. To add a unit, add
@@ -49,7 +49,7 @@ DACHA_DB=/tmp/dacha.db DACHA_API_KEY=test venv/bin/python app.py --port 8126
 Flask caches templates when it isn't in debug mode, so restart it after editing
 `templates/index.html`.
 
-## Deploy (pignus)
+## Deploy (burgan)
 
 ```bash
 cd ~/microgrid_remote_monitor && git pull --ff-only

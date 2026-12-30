@@ -35,14 +35,14 @@ flows in one direction:
 
 ```
 ┌──────────────────────────┐         ┌────────────────────────────┐
-│  rubberduck (Pi at site) │         │  pignus (VPS)              │
+│  rubberduck (Pi at site) │         │  burgan (VPS)              │
 │  http://rubberduck.local │         │  monitor.mooramoora.org.au │
 ├──────────────────────────┤  HTTPS  ├────────────────────────────┤
 │  app.py             :5000│ ──────► │  server/server_app.py      │
 │  (microgrid-monitor.svc) │ POST    │  :8100 (behind Apache)     │
 │  + data_pusher.py        │ /api/   │                            │
 │                          │  push   │  Apache routing:           │
-│  Polls:                  │         │   /          → :8765       │
+│  Polls:                  │         │   /          → :8766       │
 │   • Solis  192.168.11.214│         │     (traffic light — see   │
 │  Receives:               │         │      soc_traffic_light)    │
 │   • SP Pro via kitty     │         │   /advanced/ → :8100       │
@@ -150,7 +150,7 @@ kitty needs `pyserial` and the SP Pro cabled by USB. Install
 `kitty/README.md`.
 
 
-## Quick start — VPS (pignus)
+## Quick start — VPS (burgan)
 
 ```
 git clone https://github.com/glenmo/microgrid_remote_monitor ~/microgrid_remote_monitor
@@ -163,7 +163,7 @@ name as on the Pi), running `server/venv/bin/python server_app.py` from
 `~/microgrid_remote_monitor/server`. Check `MONITOR_API_KEY` in the unit
 matches the Pi's pusher, then start it. The Apache vhost in
 `server/monitor.mooramoora.org.au.conf` reverse-proxies `/` to the
-traffic-light app on `:8765`, `/advanced/` to the combined dashboard on
+traffic-light app on `:8766`, `/advanced/` to the combined dashboard on
 `:8100`, and `/api/` to `:8100`.
 
 
@@ -223,7 +223,7 @@ SwitchDin (Stormcloud cloud API — LEGACY, SwitchDin no longer monitors the SP 
 | `GET /api/data` | Latest Solis data (legacy alias) |
 | `GET /api/history` | Solis 24 h history (legacy alias) |
 | `GET /api/status` | Solis connection status |
-| `GET /api/solis/data` | Latest Solis data (both rubberduck and pignus) |
+| `GET /api/solis/data` | Latest Solis data (both rubberduck and burgan) |
 | `GET /api/solis/history` | Solis 24 h history (column format — includes `timestamps`, `battery_soc`, `pv_total_power`, `battery_power`, `active_power`, `grid_frequency`, `pv1_power`..`pv4_power`) |
 | `GET /api/solis/status` | Solis connection status |
 | `GET /api/sppro/data` | Latest SP Pro data |
@@ -373,10 +373,10 @@ the local production reader on rubberduck.
   `GET /rotate` under API endpoints).
 - **desky** — Linux box on the LAN, hostname `desky.local`. Runs
   `soc-traffic-light.service` on port 8765.
-- **pignus** — VPS `pignus.arachnoid.net.au` (110.173.134.67) hosting
+- **burgan** — VPS `burgan.arachnoid.net.au` hosting
   `monitor.mooramoora.org.au`. Repo at `/home/glen/microgrid_remote_monitor`;
   runs `microgrid-monitor.service` (server_app on :8100, from `server/`) and
-  `soc-traffic-light.service` (:8765, from `~/soc_traffic_light`) behind
+  `soc-traffic-light.service` (:8766, from `~/soc_traffic_light`) behind
   Apache. SSH is guarded by fail2ban — repeated failed connections (e.g.
   unknown host key under `BatchMode`) ban the client IP; clear with
   `sudo fail2ban-client set sshd unbanip <ip>`.
@@ -416,11 +416,11 @@ sudo systemctl restart microgrid-monitor.service
 The VPS is deployed the same way — same repo path and unit name:
 
 ```
-ssh pignus 'cd ~/microgrid_remote_monitor && git pull --ff-only && sudo systemctl restart microgrid-monitor.service'
+ssh -t burgan 'cd ~/microgrid_remote_monitor && git pull --ff-only && sudo systemctl restart microgrid-monitor.service'
 ```
 
 Changes to shared templates or API shapes need both hosts updated together:
-pignus serves the same `combined_v2.html` from its own checkout.
+burgan serves the same `combined_v2.html` from its own checkout.
 
 
 ## Operational notes / known issues
@@ -495,7 +495,7 @@ propagate to main.
 
 The dashboard template lives at both `templates/combined_v2.html` and
 `server/templates/combined_v2.html` because `app.py` (rubberduck) and
-`server_app.py` (pignus) look in different folders. To prevent silent
+`server_app.py` (burgan) look in different folders. To prevent silent
 divergence, `server/templates/combined_v2.html` is now a symlink to
 `../../templates/combined_v2.html` and is tracked as a symlink in git.
 Don't replace it with a real file copy. The same applies to

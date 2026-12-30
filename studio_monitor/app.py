@@ -12,7 +12,7 @@ the unit is in that mode, even with the compressor stopped. `running` (from
 binary_sensor.studio_aircon_running, compressor frequency above zero) says
 whether it is really heating or cooling, so history uses that where present.
 
-Python 3.9 compatible (pignus).
+Python 3.9 compatible.
 """
 
 import argparse

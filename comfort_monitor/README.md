@@ -9,11 +9,11 @@ heating automation.
 
 ```
 Daikin units → LodgyBox (Home Assistant, lodge LAN)
-             → POST every 60 s → pignus /comfort/api/push  (X-API-Key)
+             → POST every 60 s → burgan /comfort/api/push  (X-API-Key)
              → SQLite (35 days) → /comfort/  +  /comfort/api/{current,history,summary}
 ```
 
-pignus can't reach the lodge LAN, so LodgyBox pushes. The Home Assistant side lives in
+The VPS doesn't connect to the lodge LAN, so LodgyBox pushes. The Home Assistant side lives in
 `glenmo/lodge_home_assistant`, `packages/comfort_push.yaml`.
 
 **Privacy:** only `PUBLIC_ROOMS` (Lounge, Dining Room) are accepted, stored or served. The
@@ -52,7 +52,7 @@ python3 -m venv venv && venv/bin/pip install -r requirements.txt
 COMFORT_DB=/tmp/comfort.db COMFORT_API_KEY=test venv/bin/python app.py --port 8125
 ```
 
-## Deploy (pignus)
+## Deploy (burgan)
 
 ```bash
 cd ~/microgrid_remote_monitor && git pull --ff-only

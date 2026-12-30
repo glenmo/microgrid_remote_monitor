@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Install Studio Comfort (aircon status page) as a systemd service on pignus.
+# Install Studio Comfort (aircon status page) as a systemd service on burgan.
 #
 # Usage (from this directory, as the deploying user):
 #   sudo bash install.sh            # first install: generates the push key

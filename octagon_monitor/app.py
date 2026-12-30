@@ -13,11 +13,11 @@ binary_sensor.octagon_aircon_running, compressor frequency above zero) says
 whether it is really heating or cooling, so history uses that where present.
 
 Remote on/off: the page POSTs to /api/control with a password (scrypt hash in
-OCTAGON_CONTROL_HASH; set it with set_password.sh). pignus can't reach noisy,
+OCTAGON_CONTROL_HASH; set it with set_password.sh). The VPS doesn't connect to noisy,
 so the command waits here until noisy collects it from /api/command (polled
 every 10 s by Home Assistant, glenmo/octagon_comfort packages/octagon_control.yaml).
 
-Python 3.9 compatible (pignus).
+Python 3.9 compatible.
 """
 
 import argparse

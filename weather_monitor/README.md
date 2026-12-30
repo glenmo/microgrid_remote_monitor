@@ -17,7 +17,7 @@ Full-screen weather page for the Lodge kiosk (`/weather/` on monitor.mooramoora.
 - `GET /api/history?hours=24` (max 168)
 - `GET /api/forecast`: `{"days": [...], "fetched_at", "error"}`
 
-## Install (pignus)
+## Install (burgan)
     cd ~/microgrid_remote_monitor/weather_monitor && sudo bash install.sh
 Then add the Apache block (see the end of install.sh) and give desky the key (see `tracker_analysis/install_weather_push.sh`).
 

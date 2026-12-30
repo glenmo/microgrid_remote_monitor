@@ -7,7 +7,7 @@ per reading in SQLite, fetches the Open-Meteo 7-day forecast in the background
 and serves the page at / (proxied to /weather/ on monitor.mooramoora.org.au).
 The /kiosk page shows it in its view rotation.
 
-Python 3.9 compatible (pignus).
+Python 3.9 compatible.
 """
 
 import argparse

@@ -2,7 +2,7 @@
 #
 # Set or change the password for the on/off button on Octagon Comfort.
 #
-# Usage (on pignus, from this directory):
+# Usage (on burgan, from this directory):
 #   sudo bash set_password.sh
 #
 # Only a scrypt hash is stored, as OCTAGON_CONTROL_HASH in /etc/octagon-monitor.env.

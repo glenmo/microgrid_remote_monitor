@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 #
-# Install the Lodge weather pusher on desky (reads tracker_analysis, POSTs to pignus /weather/).
+# Install the Lodge weather pusher on desky (reads tracker_analysis, POSTs to burgan /weather/).
 #
 # Usage (the key is read from stdin, never the command line, which sudo logs):
-#   ssh pignus sudo grep -oP '(?<=WEATHER_API_KEY=).*' /etc/weather-monitor.env | sudo bash install_weather_push.sh
+#   sudo bash install_weather_push.sh     # then paste the WEATHER_API_KEY from burgan's /etc/weather-monitor.env
 #   sudo bash install_weather_push.sh < /dev/null   # re-install, keeping the existing key
 #
 set -euo pipefail
@@ -26,14 +26,14 @@ done
 if [[ ! -t 0 ]]; then
   IFS= read -r KEY || true
 elif [[ ! -f "$ENV_FILE" ]]; then
-  read -rsp "WEATHER_API_KEY (from pignus /etc/weather-monitor.env): " KEY; echo
+  read -rsp "WEATHER_API_KEY (from burgan /etc/weather-monitor.env): " KEY; echo
 fi
 if [[ -n "$KEY" ]]; then
   ( umask 077
     printf 'WEATHER_API_KEY=%s\nWEATHER_PUSH_URL=https://monitor.mooramoora.org.au/weather/api/push\n' "$KEY" > "$ENV_FILE" )
   chmod 600 "$ENV_FILE"
 elif [[ ! -f "$ENV_FILE" ]]; then
-  echo "No $ENV_FILE yet: pipe the WEATHER_API_KEY from pignus into this script" >&2
+  echo "No $ENV_FILE yet: pipe the WEATHER_API_KEY from burgan into this script" >&2
   exit 1
 fi
 

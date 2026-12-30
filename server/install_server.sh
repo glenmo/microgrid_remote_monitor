@@ -1,6 +1,6 @@
 #!/bin/bash
 # ============================================================
-# Microgrid Monitor — Server Setup (pignus.arachnoid.net.au)
+# Microgrid Monitor — Server Setup (burgan.arachnoid.net.au)
 # ============================================================
 # Run on the server:  bash install_server.sh
 # ============================================================

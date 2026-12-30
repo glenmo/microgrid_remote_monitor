@@ -9,11 +9,11 @@ from Lodge Comfort without the solar-surplus parts.
 
 ```
 Daikin unit → noisy (Home Assistant, home LAN)
-            → POST every 60 s → pignus /studio/api/push  (X-API-Key)
+            → POST every 60 s → burgan /studio/api/push  (X-API-Key)
             → SQLite (35 days) → /studio/  +  /studio/api/{current,history,summary}
 ```
 
-pignus can't reach noisy, so noisy pushes. The Home Assistant side lives in
+The VPS doesn't connect to noisy, so noisy pushes. The Home Assistant side lives in
 `glenmo/studio_comfort`, `packages/studio_push.yaml`.
 
 Only units in `UNITS` (in `app.py`) are accepted, stored or served. To add a unit, add
@@ -49,7 +49,7 @@ STUDIO_DB=/tmp/studio.db STUDIO_API_KEY=test venv/bin/python app.py --port 8127
 Flask caches templates when it isn't in debug mode, so restart it after editing
 `templates/index.html`.
 
-## Deploy (pignus)
+## Deploy (burgan)
 
 ```bash
 cd ~/microgrid_remote_monitor && git pull --ff-only

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Install Lodge Weather (Meteostation + forecast page for the kiosk) as a systemd service on pignus.
+# Install Lodge Weather (Meteostation + forecast page for the kiosk) as a systemd service on burgan.
 #
 # Usage (from this directory, as the deploying user):
 #   sudo bash install.sh            # first install: generates the push key

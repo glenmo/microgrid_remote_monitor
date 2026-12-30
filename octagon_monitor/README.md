@@ -9,11 +9,11 @@ of Dacha Comfort (`../dacha_monitor/`).
 
 ```
 Daikin unit → noisy (Home Assistant, home LAN)
-            → POST every 60 s → pignus /octagon/api/push  (X-API-Key)
+            → POST every 60 s → burgan /octagon/api/push  (X-API-Key)
             → SQLite (35 days) → /octagon/  +  /octagon/api/{current,history,summary}
 ```
 
-pignus can't reach noisy, so noisy pushes. The Home Assistant side lives in
+The VPS doesn't connect to noisy, so noisy pushes. The Home Assistant side lives in
 `glenmo/octagon_comfort`, `packages/octagon_push.yaml`.
 
 Only units in `UNITS` (in `app.py`) are accepted, stored or served. To add a unit, add
@@ -28,7 +28,7 @@ as "resting" and isn't counted as heating.
 ## Remote on/off (password)
 
 Each unit card has a Turn on / Turn off button. Pressing it asks for the control
-password, then POSTs to `/api/control`. pignus can't reach noisy, so the command waits
+password, then POSTs to `/api/control`. The VPS doesn't connect to noisy, so the command waits
 in memory until noisy collects it from `/api/command`. Home Assistant checks every 10 s
 (`packages/octagon_control.yaml` in glenmo/octagon_comfort), switches
 `switch.octagon_aircon_power`, and pushes the new state straight back. A command noisy
@@ -70,7 +70,7 @@ OCTAGON_DB=/tmp/octagon.db OCTAGON_API_KEY=test venv/bin/python app.py --port 81
 Flask caches templates when it isn't in debug mode, so restart it after editing
 `templates/index.html`.
 
-## Deploy (pignus)
+## Deploy (burgan)
 
 ```bash
 cd ~/microgrid_remote_monitor && git pull --ff-only

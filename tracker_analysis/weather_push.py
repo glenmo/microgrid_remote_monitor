@@ -3,8 +3,8 @@
 
 Runs on desky next to tracker_analysis (:8901), which decodes the Sunny WebBox's
 FTP pushes. Every 60 s it reads /api/state and POSTs the weather subset to
-weather_monitor on pignus (/weather/api/push). The WebBox only produces a new
-reading every 15 min; pignus stores each reading time once.
+weather_monitor on burgan (/weather/api/push). The WebBox only produces a new
+reading every 15 min; burgan stores each reading time once.
 
 Stdlib only. Env: WEATHER_API_KEY (required), WEATHER_PUSH_URL, WEATHER_STATE_URL.
 """
